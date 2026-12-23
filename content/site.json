@@ -7,18 +7,19 @@
   ],
   "default_language": "pl",
   "hero": {
-    "image": "/assets/images/dom-noca.jpg",
+    "image": "/assets/images/cottages-summer.jpg",
+    "image_winter": "/assets/images/hero-winter.jpg",
     "image_alt": {
-      "pl": "Domek z oświetlonym tarasem nocą",
-      "de": "Haus mit beleuchteter Terrasse bei Nacht",
-      "en": "Cottage with a lit terrace at night",
-      "cs": "Chata s osvětlenou terasou v noci"
+      "pl": "Lisia Górka — widok z lotu ptaka",
+      "de": "Lisia Górka — Luftaufnahme",
+      "en": "Lisia Górka — aerial view",
+      "cs": "Lisia Górka — letecký pohled"
     },
     "eyebrow": {
-      "pl": "Domki letniskowe — Dębina",
-      "de": "Ferienhäuser — Dębina",
-      "en": "Holiday cottages — Dębina",
-      "cs": "Letní chaty — Dębina"
+      "pl": "Całoroczne domy — Dębina",
+      "de": "Ganzjährig bewohnbare Häuser — Dębina",
+      "en": "Year-round houses — Dębina",
+      "cs": "Celoroční domy — Dębina"
     },
     "headline": {
       "pl": "Cisza, las i Bałtyk",
@@ -52,28 +53,28 @@
     },
     "stats": {
       "pl": [
-        "3 | domy",
-        "6 | lokali",
-        "36 | miejsc do spania",
-        "9,6 | ocena na Booking.com"
+        "3 | domy | house",
+        "6 | lokali | door",
+        "36 | miejsc do spania | bed",
+        "9,6 | ocena na Booking.com | star"
       ],
       "de": [
-        "3 | Häuser",
-        "6 | Apartments",
-        "36 | Schlafplätze",
-        "9,6 | Bewertung auf Booking.com"
+        "3 | Häuser | house",
+        "6 | Apartments | door",
+        "36 | Schlafplätze | bed",
+        "9,6 | Bewertung auf Booking.com | star"
       ],
       "en": [
-        "3 | houses",
-        "6 | apartments",
-        "36 | sleeping places",
-        "9.6 | rating on Booking.com"
+        "3 | houses | house",
+        "6 | apartments | door",
+        "36 | sleeping places | bed",
+        "9.6 | rating on Booking.com | star"
       ],
       "cs": [
-        "3 | domy",
-        "6 | apartmánů",
-        "36 | míst na spaní",
-        "9,6 | hodnocení na Booking.com"
+        "3 | domy | house",
+        "6 | apartmánů | door",
+        "36 | míst na spaní | bed",
+        "9,6 | hodnocení na Booking.com | star"
       ]
     }
   },
@@ -98,12 +99,12 @@
         "en": "<p>Lisia Górka sits in the quiet, forested surroundings of Dębina — a small seaside village in Pomerania. Every day here begins with birdsong and the scent of pine.</p><p>A place for families, active travellers, and anyone looking for a break from city pace.</p><p>The three houses stand well apart at the edge of a wood with oak trees. Around them there is plenty of grass, room to run and quiet.</p>",
         "cs": "<p>Lisia Górka leží v klidném, lesnatém okolí Dębiny — malé pobřežní vesnice v Pomořském vojvodství. Každý den zde začíná zpěvem ptáků a vůní borovic.</p><p>Místo pro rodiny s dětmi, milovníky aktivního odpočinku a všechny, kdo hledají oddech od městského rytmu.</p><p>Tři domy stojí s odstupem od sebe na okraji lesa s duby. Kolem je spousta trávy, místa k běhání a klidu.</p>"
       },
-      "image": "/assets/images/cottages-summer.jpg",
+      "image": "/assets/images/dom-ksiezyc.jpg",
       "image_alt": {
-        "pl": "Trzy domy Lisiej Górki z lotu ptaka",
-        "de": "Die drei Häuser von Lisia Górka aus der Luft",
-        "en": "The three Lisia Górka houses from the air",
-        "cs": "Tři domy Lisia Górka z ptačí perspektivy"
+        "pl": "Domek z oświetlonym tarasem nocą",
+        "de": "Haus mit beleuchteter Terrasse bei Nacht",
+        "en": "House with a lit terrace at night",
+        "cs": "Dům s osvětlenou terasou v noci"
       },
       "image_position": "wide"
     },
@@ -118,14 +119,14 @@
       "title": {
         "pl": "Domki",
         "de": "Häuser",
-        "en": "Cottages",
-        "cs": "Chaty"
+        "en": "Houses",
+        "cs": "Domy"
       },
       "content": {
-        "pl": "<p>Każdy z <strong>trzech domów</strong> jest podzielony na <strong>dwa niezależne, dwupoziomowe lokale</strong> z osobnym wejściem i własnym tarasem. Lokal ma 72&nbsp;m², dwie sypialnie, salon i w pełni wyposażoną kuchnię. Z miejscami na kanapie wygodnie prześpi się w nim sześć osób.</p>",
-        "de": "<p>Jedes der <strong>drei Häuser</strong> ist in <strong>zwei separate, zweistöckige Apartments</strong> mit eigenem Eingang und eigener Terrasse aufgeteilt. Ein Apartment hat 72&nbsp;m², zwei Schlafzimmer, ein Wohnzimmer und eine voll ausgestattete Küche. Mit den Schlafplätzen auf dem Sofa finden sechs Personen bequem Platz.</p>",
-        "en": "<p>Each of the <strong>three houses</strong> is divided into <strong>two independent two-storey apartments</strong> with a separate entrance and its own terrace. An apartment has 72&nbsp;m², two bedrooms, a living room and a fully equipped kitchen. Counting the sofa, it comfortably sleeps six.</p>",
-        "cs": "<p>Každý ze <strong>tří domů</strong> je rozdělen na <strong>dva samostatné dvoupodlažní apartmány</strong> s vlastním vchodem a terasou. Apartmán má 72&nbsp;m², dvě ložnice, obývací pokoj a plně vybavenou kuchyň. I s místy na pohovce se v něm pohodlně vyspí šest osob.</p>"
+        "pl": "<p>Lisia Górka to pełnoprawne, <strong>całoroczne budynki</strong>. Każdy z <strong>trzech domów</strong> jest podzielony na <strong>dwa niezależne, dwupoziomowe lokale</strong> z osobnym wejściem i własnym tarasem. Lokal ma 72&nbsp;m², dwie sypialnie, salon i w pełni wyposażoną kuchnię. Z miejscami na kanapie wygodnie prześpi się w nim sześć osób.</p>",
+        "de": "<p>Lisia Górka besteht aus vollwertigen, <strong>ganzjährig bewohnbaren Gebäuden</strong>. Jedes der <strong>drei Häuser</strong> ist in <strong>zwei separate, zweistöckige Apartments</strong> mit eigenem Eingang und eigener Terrasse aufgeteilt. Ein Apartment hat 72&nbsp;m², zwei Schlafzimmer, ein Wohnzimmer und eine voll ausgestattete Küche. Mit den Schlafplätzen auf dem Sofa finden sechs Personen bequem Platz.</p>",
+        "en": "<p>Lisia Górka is made up of proper <strong>year-round buildings</strong>. Each of the <strong>three houses</strong> is divided into <strong>two independent two-storey apartments</strong> with a separate entrance and its own terrace. An apartment has 72&nbsp;m², two bedrooms, a living room and a fully equipped kitchen. Counting the sofa, it comfortably sleeps six.</p>",
+        "cs": "<p>Lisia Górka jsou plnohodnotné <strong>celoroční budovy</strong>. Každý ze <strong>tří domů</strong> je rozdělen na <strong>dva samostatné dvoupodlažní apartmány</strong> s vlastním vchodem a terasou. Apartmán má 72&nbsp;m², dvě ložnice, obývací pokoj a plně vybavenou kuchyň. I s místy na pohovce se v něm pohodlně vyspí šest osob.</p>"
       },
       "image": "/assets/images/sypialnia-double.jpg",
       "image_alt": {
@@ -172,56 +173,56 @@
             "pl": "Parking przy domku",
             "de": "Parkplatz am Haus",
             "en": "Parking by the house",
-            "cs": "Parkování u chaty"
+            "cs": "Parkování u domu"
           },
           "text": {
             "pl": "Miejsca parkingowe są przy każdym domku, bezpłatnie. Bagaże wnosicie prosto z samochodu.",
             "de": "Parkplätze gibt es direkt an jedem Haus, kostenlos. Das Gepäck tragen Sie vom Auto gleich ins Haus.",
             "en": "There are free parking spaces next to every house, so you can carry your bags straight in from the car.",
-            "cs": "Parkovací místa jsou u každé chaty, zdarma. Zavazadla vynesete rovnou z auta."
+            "cs": "Parkovací místa jsou u každého domu, zdarma. Zavazadla vynesete rovnou z auta."
           }
         }
       ],
       "facts": {
         "pl": [
-          "72 m²",
-          "2 sypialnie",
-          "2 łazienki",
-          "Klimatyzacja",
-          "Salon z telewizorem",
-          "Zmywarka i lodówka",
-          "Ekspres do kawy",
-          "Wi-Fi"
+          "72 m² | area",
+          "2 sypialnie | bed",
+          "2 łazienki | bath",
+          "Klimatyzacja | air",
+          "Salon z telewizorem | tv",
+          "Zmywarka i lodówka | dishes",
+          "Ekspres do kawy | coffee",
+          "Wi-Fi | wifi"
         ],
         "de": [
-          "72 m²",
-          "2 Schlafzimmer",
-          "2 Bäder",
-          "Klimaanlage",
-          "Wohnzimmer mit TV",
-          "Geschirrspüler und Kühlschrank",
-          "Kaffeemaschine",
-          "WLAN"
+          "72 m² | area",
+          "2 Schlafzimmer | bed",
+          "2 Bäder | bath",
+          "Klimaanlage | air",
+          "Wohnzimmer mit TV | tv",
+          "Geschirrspüler und Kühlschrank | dishes",
+          "Kaffeemaschine | coffee",
+          "WLAN | wifi"
         ],
         "en": [
-          "72 m²",
-          "2 bedrooms",
-          "2 bathrooms",
-          "Air conditioning",
-          "Living room with TV",
-          "Dishwasher and fridge",
-          "Coffee machine",
-          "Wi-Fi"
+          "72 m² | area",
+          "2 bedrooms | bed",
+          "2 bathrooms | bath",
+          "Air conditioning | air",
+          "Living room with TV | tv",
+          "Dishwasher and fridge | dishes",
+          "Coffee machine | coffee",
+          "Wi-Fi | wifi"
         ],
         "cs": [
-          "72 m²",
-          "2 ložnice",
-          "2 koupelny",
-          "Klimatizace",
-          "Obývací pokoj s TV",
-          "Myčka a lednice",
-          "Kávovar",
-          "Wi-Fi"
+          "72 m² | area",
+          "2 ložnice | bed",
+          "2 koupelny | bath",
+          "Klimatizace | air",
+          "Obývací pokoj s TV | tv",
+          "Myčka a lednice | dishes",
+          "Kávovar | coffee",
+          "Wi-Fi | wifi"
         ]
       }
     },
@@ -361,10 +362,10 @@
         "cs": "Oslavy"
       },
       "content": {
-        "pl": "<p>Urodziny, rocznica, zjazd rodzinny albo wyjazd z firmą: w Lisiej Górce zmieścicie się wszyscy. We wszystkich domkach jest łącznie nawet <strong>36&nbsp;miejsc do spania</strong>, licząc kanapy, a&nbsp;tyle samo osób pomieści <strong>zadaszona altana</strong>.</p>",
-        "de": "<p>Geburtstag, Jubiläum, Familientreffen oder Firmenausflug: In Lisia Górka finden alle Platz. In allen Häusern zusammen gibt es bis zu <strong>36&nbsp;Schlafplätze</strong>, Sofas eingerechnet, und ebenso viele Personen passen gemeinsam in den <strong>überdachten Pavillon</strong>.</p>",
-        "en": "<p>A birthday, an anniversary, a family reunion or a company trip: at Lisia Górka there is room for everyone. Together the houses sleep up to <strong>36&nbsp;people</strong>, counting the sofas, and the <strong>covered gazebo</strong> holds just as many.</p>",
-        "cs": "<p>Narozeniny, výročí, rodinné setkání nebo firemní výjezd: v Lisia Górka se vejdete všichni. Ve všech chatách je dohromady až <strong>36&nbsp;míst na spaní</strong> včetně pohovek a stejný počet lidí se vejde do <strong>zastřešeného altánu</strong>.</p>"
+        "pl": "<p>Urodziny, rocznica, zjazd rodzinny albo wyjazd z firmą: w Lisiej Górce zmieścicie się wszyscy. Wieczór spędzacie razem w&nbsp;<strong>altanie</strong>, a&nbsp;potem każdy ma kilka kroków do swojego domku.</p>",
+        "de": "<p>Geburtstag, Jubiläum, Familientreffen oder Firmenausflug: In Lisia Górka finden alle Platz. Den Abend verbringen Sie gemeinsam im <strong>Pavillon</strong>, und danach sind es für alle nur ein paar Schritte zum eigenen Haus.</p>",
+        "en": "<p>A birthday, an anniversary, a family reunion or a company trip: at Lisia Górka there is room for everyone. Spend the evening together in the <strong>gazebo</strong>, then it is just a short walk back to your own house.</p>",
+        "cs": "<p>Narozeniny, výročí, rodinné setkání nebo firemní výjezd: v Lisia Górka se vejdete všichni. Večer strávíte společně v <strong>altánu</strong> a pak to má každý jen pár kroků do svého domu.</p>"
       },
       "image": "/assets/images/altana-wieczor.jpg",
       "image_alt": {
@@ -383,20 +384,16 @@
       "image_position": "event",
       "stats": {
         "pl": [
-          "36 | miejsc do spania w domkach",
-          "36 | osób w zadaszonej altanie"
+          "36 | miejsc do spania, licząc kanapy, i tyle samo w zadaszonej altanie"
         ],
         "de": [
-          "36 | Schlafplätze in den Häusern",
-          "36 | Personen im überdachten Pavillon"
+          "36 | Schlafplätze, Sofas eingerechnet, und ebenso viele Plätze im überdachten Pavillon"
         ],
         "en": [
-          "36 | sleeping places in the houses",
-          "36 | people in the covered gazebo"
+          "36 | sleeping places, counting the sofas, and just as many under the gazebo roof"
         ],
         "cs": [
-          "36 | míst na spaní v chatách",
-          "36 | osob v zastřešeném altánu"
+          "36 | míst na spaní včetně pohovek a stejně tolik v zastřešeném altánu"
         ]
       },
       "items": [
@@ -409,10 +406,10 @@
             "cs": "Zastřešený altán"
           },
           "text": {
-            "pl": "Chroni przed słońcem i deszczem, więc pogoda nie zmieni planów.",
-            "de": "Schützt vor Sonne und Regen, das Wetter ändert also nichts an Ihren Plänen.",
-            "en": "Shelters you from sun and rain, so the weather won’t change your plans.",
-            "cs": "Chrání před sluncem i deštěm, takže počasí plány nezmění."
+            "pl": "Chroni przed słońcem i deszczem, a płachty po bokach osłaniają od wiatru.",
+            "de": "Schützt vor Sonne und Regen, und Planen an den Seiten halten den Wind ab.",
+            "en": "Shelters you from sun and rain, and side sheets keep out the wind.",
+            "cs": "Chrání před sluncem i deštěm a plachty po stranách zastaví vítr."
           }
         },
         {
@@ -512,7 +509,8 @@
             "de": "550 m",
             "en": "550 m",
             "cs": "550 m"
-          }
+          },
+          "icon": "forest"
         },
         {
           "title": {
@@ -526,7 +524,8 @@
             "de": "2,7 km",
             "en": "2.7 km",
             "cs": "2,7 km"
-          }
+          },
+          "icon": "wave"
         },
         {
           "title": {
@@ -540,7 +539,8 @@
             "de": "2,9 km",
             "en": "2.9 km",
             "cs": "2,9 km"
-          }
+          },
+          "icon": "wave"
         },
         {
           "title": {
@@ -554,7 +554,8 @@
             "de": "4,9 km",
             "en": "4.9 km",
             "cs": "4,9 km"
-          }
+          },
+          "icon": "wave"
         },
         {
           "title": {
@@ -568,7 +569,8 @@
             "de": "17 km",
             "en": "17 km",
             "cs": "17 km"
-          }
+          },
+          "icon": "lighthouse"
         }
       ]
     },
@@ -595,12 +597,12 @@
       "image_position": "gallery",
       "items": [
         {
-          "image": "/assets/images/dom-ksiezyc.jpg",
+          "image": "/assets/images/cottages-summer.jpg",
           "title": {
-            "pl": "Domek nocą pod chmurami",
-            "de": "Haus bei Nacht unter Wolken",
-            "en": "Cottage at night under the clouds",
-            "cs": "Chata v noci pod mraky"
+            "pl": "Trzy domy Lisiej Górki z lotu ptaka",
+            "de": "Die drei Häuser von Lisia Górka aus der Luft",
+            "en": "The three Lisia Górka houses from the air",
+            "cs": "Tři domy Lisia Górka z ptačí perspektivy"
           }
         },
         {
@@ -617,8 +619,8 @@
           "title": {
             "pl": "Podest z grillem i domek wieczorem",
             "de": "Deck mit Grill und Haus am Abend",
-            "en": "Grill deck and cottage in the evening",
-            "cs": "Terasa s grilem a chata večer"
+            "en": "Grill deck and house in the evening",
+            "cs": "Terasa s grilem a dům večer"
           }
         },
         {
@@ -662,8 +664,8 @@
           "title": {
             "pl": "Domek o zmierzchu",
             "de": "Haus in der Dämmerung",
-            "en": "Cottage at dusk",
-            "cs": "Chata za soumraku"
+            "en": "House at dusk",
+            "cs": "Dům za soumraku"
           }
         },
         {
@@ -671,8 +673,8 @@
           "title": {
             "pl": "Droga do domku i podest z grillem",
             "de": "Weg zum Haus und Deck mit Grill",
-            "en": "The way up to the cottage and the grill deck",
-            "cs": "Cesta k chatě a terasa s grilem"
+            "en": "The way up to the house and the grill deck",
+            "cs": "Cesta k domu a terasa s grilem"
           }
         },
         {
@@ -733,7 +735,7 @@
             "pl": "Miejsca parkingowe są przy każdym domku. Parking jest bezpłatny.",
             "de": "Parkplätze gibt es an jedem Haus. Das Parken ist kostenlos.",
             "en": "There are parking spaces next to every house. Parking is free.",
-            "cs": "Parkovací místa jsou u každé chaty. Parkování je zdarma."
+            "cs": "Parkovací místa jsou u každého domu. Parkování je zdarma."
           }
         },
         {
@@ -761,7 +763,7 @@
             "pl": "Najlepiej zadzwonić lub napisać do nas bezpośrednio. Ustalimy termin, liczbę domków i korzystanie z altany.",
             "de": "Am besten rufen Sie uns an oder schreiben uns direkt. Wir klären Termin, Zahl der Häuser und die Nutzung des Pavillons.",
             "en": "It is best to call or write to us directly. We will agree the dates, the number of houses and the use of the gazebo.",
-            "cs": "Nejlépe nám zavolejte nebo napište přímo. Domluvíme termín, počet chat a využití altánu."
+            "cs": "Nejlépe nám zavolejte nebo napište přímo. Domluvíme termín, počet domů a využití altánu."
           }
         },
         {
@@ -783,13 +785,13 @@
             "pl": "Czy w domkach można palić?",
             "de": "Darf man in den Häusern rauchen?",
             "en": "Is smoking allowed?",
-            "cs": "Smí se v chatách kouřit?"
+            "cs": "Smí se v domech kouřit?"
           },
           "text": {
             "pl": "Nie, w domkach obowiązuje zakaz palenia.",
             "de": "Nein, in den Häusern gilt Rauchverbot.",
             "en": "No, the houses are non-smoking.",
-            "cs": "Ne, v chatách platí zákaz kouření."
+            "cs": "Ne, v domech platí zákaz kouření."
           }
         }
       ]

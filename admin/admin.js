@@ -51,6 +51,7 @@
     // hero
     heroImageUrl: $('#hero-image-url'),
     heroImagePreview: $('#hero-image-preview'),
+    heroImageWinter: $('#hero-image-winter'),
     heroAlt:      $('#hero-alt'),
     heroEyebrow:  $('#hero-eyebrow'),
     heroHeadline: $('#hero-headline'),
@@ -544,6 +545,7 @@
     els.heroImageUrl.value = h.image || '';
     els.heroImagePreview.src = h.image || '';
     els.heroImagePreview.alt = getTr(h.image_alt);
+    els.heroImageWinter.value = h.image_winter || '';
     els.heroAlt.value      = getTr(h.image_alt);
     els.heroEyebrow.value  = getTr(h.eyebrow);
     els.heroHeadline.value = getTr(h.headline);
@@ -559,6 +561,7 @@
     // Fields and how to write them back. Translatable fields use setTr; image/url fields are plain strings.
     const map = [
       [els.heroImageUrl, v => { state.data.hero.image = v; els.heroImagePreview.src = v; }],
+      [els.heroImageWinter, v => { state.data.hero.image_winter = v; }],
       [els.heroAlt,      v => { state.data.hero.image_alt = setTr(state.data.hero.image_alt, v); els.heroImagePreview.alt = v; }],
       [els.heroEyebrow,  v => { state.data.hero.eyebrow = setTr(state.data.hero.eyebrow, v); }],
       [els.heroHeadline, v => { state.data.hero.headline = setTr(state.data.hero.headline, v); }],
@@ -814,7 +817,7 @@
         field(name).addEventListener('input', () => { item[name] = field(name).value; markDirty(); });
       });
       show(field('text'), layout !== 'gallery');
-      show(field('icon'), layout === 'features' || layout === 'event');
+      show(field('icon'), ['features', 'event', 'places'].includes(layout));
       show(row.querySelector('[data-item-image]'), layout === 'cards' || layout === 'gallery');
 
       row.querySelector('input[type="file"]').addEventListener('change', async (e) => {

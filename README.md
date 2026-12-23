@@ -1,6 +1,6 @@
 # Lisia Górka — strona internetowa
 
-Statyczna strona domków letniskowych **Lisia Górka** (Dębina, woj. pomorskie).
+Statyczna strona całorocznych domów **Lisia Górka** (Dębina, woj. pomorskie).
 
 - HTML / CSS / vanilla JS — bez żadnego frameworka, bez build-stepu
 - Treść w `content/site.json` — całość strony zarządzana z poziomu panelu admina
@@ -180,4 +180,7 @@ Wygląd sekcji wybiera pole `image_position` w `content/site.json` (w panelu: �
 | `faq` | pytania i odpowiedzi | `items` |
 | `map`, `grid` | mapa Google / sam tekst | – |
 
-`stats` i `facts` to listy osobne dla każdego języka; wpis w `stats` ma postać `36 | miejsc do spania`.
+`stats` i `facts` to listy osobne dla każdego języka. Wpis w `stats` ma postać `36 | miejsc do spania | bed`,
+a w `facts` `Wi-Fi | wifi`; ostatnia część to nazwa ikony z `ICONS` w `main.js` (opcjonalna).
+
+Zdjęcie hero zależy od daty: `hero.image` od 15 marca do 14 listopada, `hero.image_winter` w pozostałym okresie.

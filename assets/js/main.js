@@ -74,12 +74,21 @@
     }
   }
 
+  // Winter photo from 15 November to 14 March, summer photo otherwise.
+  // Keep in step with the inline script next to #hero-image in index.html.
+  function isWinter(date = new Date()) {
+    const day = (date.getMonth() + 1) * 100 + date.getDate();
+    return day >= 1115 || day < 315;
+  }
+
   // -----------------------------------------------------
   // Hero rendering
   // -----------------------------------------------------
   function renderHero(hero) {
     if (!hero) return;
-    if (hero.image) setAttr('hero-image', 'src', hero.image);
+    const photo = isWinter() ? (hero.image_winter || hero.image) : hero.image;
+    const heroImg = document.getElementById('hero-image');
+    if (photo && heroImg && heroImg.getAttribute('src') !== photo) heroImg.src = photo;
     setAttr('hero-image', 'alt', t(hero.image_alt));
     setText('hero-eyebrow', t(hero.eyebrow));
     setText('hero-subline', t(hero.subline));
@@ -174,6 +183,20 @@
     tree: '<path d="M12 21v-9M12 16l3-2"/><path d="M12 3a5 5 0 0 0-5 5 4 4 0 0 0 1 8h8a4 4 0 0 0 1-8 5 5 0 0 0-5-5z"/>',
     roof: '<path d="M2 11 12 4l10 7zM5 11v10M19 11v10M8 16h8M12 16v5"/>',
     deck: '<path d="M3 15h18M3 19h18M5 15V8M12 15V8M19 15V8M5 11h14"/>',
+    house: '<path d="M3 11 12 4l9 7M5 9.5V20h14V9.5M10 20v-6h4v6"/>',
+    door: '<path d="M6 21V3h12v18M3 21h18M14.5 12v1"/>',
+    bed: '<path d="M3 19V6M3 16h18v3M21 16v-3a3 3 0 0 0-3-3H3"/><circle cx="7" cy="7.5" r="1.5"/>',
+    star: '<path d="m12 3 2.7 5.7 6.3.8-4.6 4.3 1.2 6.2L12 17l-5.6 3 1.2-6.2L3 9.5l6.3-.8z"/>',
+    area: '<path d="M4 9V4h5M20 15v5h-5M4 4l16 16"/>',
+    bath: '<path d="M4 21V7a4 4 0 0 1 8 0M8 10a4 4 0 0 1 8 0zM9 14v1M12 14v1M15 14v1M9 18v1M12 18v1M15 18v1"/>',
+    air: '<path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9M9.5 4.5 12 7l2.5-2.5M9.5 19.5 12 17l2.5 2.5"/>',
+    tv: '<rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/>',
+    dishes: '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 8h16M7.5 5.5h2"/><circle cx="12" cy="14.5" r="3.5"/>',
+    coffee: '<path d="M4 9h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 10h1.5a2.5 2.5 0 0 1 0 5H17M8 6V3M12.5 6V3"/>',
+    wifi: '<path d="M2.5 9a14 14 0 0 1 19 0M5.7 12.5a9.3 9.3 0 0 1 12.6 0M8.9 16a4.6 4.6 0 0 1 6.2 0M12 19.5v.01"/>',
+    forest: '<path d="M9 3 4 10h2.5L3 16h12l-3.5-6H14zM9 16v5M16 6l1-1.5 4 5.5h-2l3 6h-4M18 16v5"/>',
+    wave: '<path d="M2 9c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2M2 14c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2M2 19c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2"/>',
+    lighthouse: '<path d="M9.5 9 8 21h8L14.5 9M8 9h8M10 9V5h4v4M10 5l2-2 2 2M8.8 15h6.4M5 21h14M18 6l3-1M18 8l3 1M6 6 3 5M6 8 3 9"/>',
     projector: '<rect x="2" y="8" width="20" height="10" rx="2"/><circle cx="15.5" cy="13" r="2.5"/><path d="M6 12h3M6 18v2M18 18v2"/>'
   };
 
@@ -185,11 +208,21 @@
     ? `<img src="${escapeAttr(src)}" alt="${escapeAttr(alt)}" loading="lazy">`
     : '';
 
-  // Each entry is "36 | sleeping places"
+  const splitLine = (line) => line.split('|').map(part => part.trim());
+
+  // Each entry is "36 | sleeping places" or "36 | sleeping places | bed" (last part = icon)
   function statsHtml(stats) {
     return tList(stats).map(line => {
-      const [value, ...label] = line.split('|');
-      return `<li><strong>${escapeHtml(value.trim())}</strong><span>${escapeHtml(label.join('|').trim())}</span></li>`;
+      const [value, label = '', iconName] = splitLine(line);
+      return `<li>${icon(iconName)}<div><strong>${escapeHtml(value)}</strong><span>${escapeHtml(label)}</span></div></li>`;
+    }).join('');
+  }
+
+  // Each entry is "Wi-Fi" or "Wi-Fi | wifi" (last part = icon)
+  function factsHtml(facts) {
+    return tList(facts).map(line => {
+      const [label, iconName] = splitLine(line);
+      return `<li>${icon(iconName)}<span>${escapeHtml(label)}</span></li>`;
     }).join('');
   }
 
@@ -238,7 +271,7 @@
             <p>${escapeHtml(t(item.text))}</p>
           </article>`).join('')}
         </div>
-        <ul class="facts">${tList(sec.facts).map(f => `<li>${escapeHtml(f)}</li>`).join('')}</ul>
+        <ul class="facts">${factsHtml(sec.facts)}</ul>
       </div>`,
 
     // Icon list beside a tall photo
@@ -272,7 +305,7 @@
       <div class="features features-flip">
         <div class="reveal">${head}<div class="rich">${content}</div>
           <dl class="distances">${items.map(item => `
-            <div><dt>${escapeHtml(t(item.title))}</dt><dd>${escapeHtml(t(item.text))}</dd></div>`).join('')}
+            <div><dt>${icon(item.icon)}${escapeHtml(t(item.title))}</dt><dd>${escapeHtml(t(item.text))}</dd></div>`).join('')}
           </dl>
         </div>
         <div class="tall-image reveal">${img(sec.image, t(sec.image_alt) || title)}</div>

@@ -121,6 +121,10 @@
               </div>
             </div>
             <div class="field">
+              <label for="hero-image-winter">Zdjęcie zimowe (adres pliku, pokazywane od 15 listopada do 14 marca)</label>
+              <input type="text" id="hero-image-winter" placeholder="/assets/images/hero-winter.jpg">
+            </div>
+            <div class="field">
               <label for="hero-alt">Tekst alternatywny zdjęcia</label>
               <input type="text" id="hero-alt" placeholder="Domki Lisia Górka...">
             </div>
@@ -138,8 +142,9 @@
               <textarea id="hero-subline" rows="2"></textarea>
             </div>
             <div class="field">
-              <label for="hero-stats">Liczby pod przyciskami (każda w osobnej linii: liczba | opis)</label>
+              <label for="hero-stats">Liczby pod zdjęciem (każda w osobnej linii: liczba | opis | ikona)</label>
               <textarea id="hero-stats" rows="4"></textarea>
+              <p class="field-help">Ikony: house, door, bed, star, area, bath, air, tv, dishes, coffee, wifi.</p>
             </div>
 
             <div class="grid-2">
@@ -306,8 +311,9 @@
           <textarea data-field="stats" rows="3" placeholder="36 | miejsc do spania"></textarea>
         </div>
         <div class="field" data-only="cards">
-          <label>Krótkie fakty (każdy w osobnej linii)</label>
-          <textarea data-field="facts" rows="5"></textarea>
+          <label>Krótkie fakty (każdy w osobnej linii: opis | ikona)</label>
+          <textarea data-field="facts" rows="8"></textarea>
+          <p class="field-help">Ikony: house, door, bed, star, area, bath, air, tv, dishes, coffee, wifi.</p>
         </div>
         <div class="field" data-only="cards features event places gallery faq">
           <label>Elementy sekcji</label>
@@ -343,6 +349,9 @@
         <option value="roof">Altana</option>
         <option value="deck">Podest</option>
         <option value="projector">Projektor</option>
+        <option value="forest">Las / park</option>
+        <option value="wave">Plaża / morze</option>
+        <option value="lighthouse">Latarnia morska</option>
       </select>
     </div>
   </template>

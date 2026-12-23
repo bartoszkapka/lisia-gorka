@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Lisia Górka — domki letniskowe w Dębinie</title>
-  <meta name="description" content="Trzy domy, sześć lokali z tarasami, 36 miejsc do spania. Sauna, jacuzzi i zadaszona altana na spotkania w grupie. Dębina, 5 minut autem od plaży.">
+  <title>Lisia Górka — całoroczne domy w Dębinie</title>
+  <meta name="description" content="Trzy całoroczne domy, sześć lokali z tarasami, 36 miejsc do spania. Sauna, jacuzzi i zadaszona altana na spotkania w grupie. Dębina, 5 minut autem od plaży.">
   <meta name="theme-color" content="#f6f0e4">
 
   <!-- Open Graph -->
-  <meta property="og:title" content="Lisia Górka — domki letniskowe w Dębinie">
+  <meta property="og:title" content="Lisia Górka — całoroczne domy w Dębinie">
   <meta property="og:description" content="Cisza, las i Bałtyk. Trzy domy, sześć lokali. Słowiński Park Narodowy, plaża 5 min autem.">
   <meta property="og:image" content="https://lisiagorka.pl/assets/images/cottages-summer.jpg">
   <meta property="og:type" content="website">
@@ -55,7 +55,7 @@
   <section class="hero" id="hero">
     <div class="container hero-inner">
       <div class="hero-text">
-        <div class="hero-eyebrow eyebrow" id="hero-eyebrow">Domki letniskowe — Dębina</div>
+        <div class="hero-eyebrow eyebrow" id="hero-eyebrow">Całoroczne domy — Dębina</div>
         <h1 id="hero-headline">Cisza, las i Bałtyk</h1>
         <p class="hero-subline" id="hero-subline">Trzy domy, sześć przestronnych lokali z tarasami. Pięć minut samochodem od plaży, przy Słowińskim Parku Narodowym.</p>
         <div class="hero-cta">
@@ -63,20 +63,25 @@
             Zarezerwuj
             <span class="arrow" aria-hidden="true">→</span>
           </a>
-          <a href="/kontakt.html" class="btn btn-ghost" id="hero-cta-secondary">
+          <a href="/kontakt.html" class="btn btn-ghost hero-ghost" id="hero-cta-secondary">
             Kontakt
           </a>
         </div>
-        <ul class="stats" id="hero-stats">
-          <li><strong>3</strong><span>domy</span></li>
-          <li><strong>6</strong><span>lokali</span></li>
-          <li><strong>36</strong><span>miejsc do spania</span></li>
-          <li><strong>9,6</strong><span>ocena na Booking.com</span></li>
-        </ul>
       </div>
       <div class="hero-photo">
-        <img id="hero-image" src="/assets/images/dom-noca.jpg" alt="Domek z oświetlonym tarasem nocą" fetchpriority="high">
+        <img id="hero-image" alt="Lisia Górka — widok z lotu ptaka" fetchpriority="high">
+        <script>
+          // Picks the season before site.json loads, so only one photo is downloaded (see isWinter in main.js)
+          (function () {
+            var now = new Date(), day = (now.getMonth() + 1) * 100 + now.getDate();
+            document.getElementById('hero-image').src = '/assets/images/' +
+              (day >= 1115 || day < 315 ? 'hero-winter.jpg' : 'cottages-summer.jpg');
+          })();
+        </script>
       </div>
+    </div>
+    <div class="container">
+      <ul class="stat-boxes" id="hero-stats"></ul>
     </div>
   </section>
 
@@ -150,7 +155,6 @@
       </div>
       <div class="footer-bottom">
         <span>© <span id="footer-year">2026</span> Lisia Górka. <span data-i18n="footer_rights">Wszelkie prawa zastrzeżone</span>.</span>
-        <span><a href="/admin/">Panel admina</a></span>
       </div>
     </div>
   </footer>
