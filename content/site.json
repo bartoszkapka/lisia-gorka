@@ -863,6 +863,12 @@
       "en": "Back to the offer",
       "cs": "Zpět na nabídku"
     },
+    "back_short": {
+      "pl": "Oferta",
+      "de": "Angebot",
+      "en": "Offer",
+      "cs": "Nabídka"
+    },
     "directions_title": {
       "pl": "Jak dojechać",
       "de": "Anfahrt",

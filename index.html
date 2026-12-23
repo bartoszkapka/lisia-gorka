@@ -25,18 +25,7 @@
         <img src="/assets/images/logo.svg" alt="Lisia Górka" class="brand-logo">
       </a>
 
-      <button class="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="header-nav" id="menu-open">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-          <path d="M3 6h18M3 12h18M3 18h18"/>
-        </svg>
-      </button>
-
       <nav class="header-nav" id="header-nav" aria-label="Główne">
-        <button class="menu-close" aria-label="Zamknij" id="menu-close">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-            <path d="M6 6l12 12M18 6l-12 12"/>
-          </svg>
-        </button>
         <a href="/kontakt.html" data-i18n="nav_contact">Kontakt</a>
         <a href="https://www.booking.com/Share-tXO2Yl" class="btn btn-ghost" target="_blank" rel="noopener" id="nav-cta-book" data-i18n="nav_book">Zarezerwuj</a>
 
@@ -46,6 +35,20 @@
           <button type="button" class="lang-btn" data-lang="en">EN</button>
           <button type="button" class="lang-btn" data-lang="cs">CZ</button>
         </div>
+
+        <!-- Phones: globe + current code, opens the system picker -->
+        <label class="lang-select">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/>
+          </svg>
+          <span id="lang-current" aria-hidden="true">PL</span>
+          <select id="lang-select" aria-label="Język">
+            <option value="pl">Polski</option>
+            <option value="de">Deutsch</option>
+            <option value="en">English</option>
+            <option value="cs">Čeština</option>
+          </select>
+        </label>
       </nav>
     </div>
   </header>

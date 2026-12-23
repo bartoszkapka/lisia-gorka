@@ -2,7 +2,7 @@
    Lisia Górka — main.js
    - Loads content from /content/site.json
    - Renders dynamic sections in 4 languages (PL/DE/EN/CS)
-   - Handles header scroll, sticky submenu scroll-spy, mobile nav, language switcher
+   - Handles header scroll, sticky submenu scroll-spy, language switcher
    ========================================================= */
 
 (function () {
@@ -472,6 +472,8 @@
     $$('.lang-btn').forEach(btn => {
       btn.addEventListener('click', () => setLanguage(btn.dataset.lang));
     });
+    const select = document.getElementById('lang-select');
+    if (select) select.addEventListener('change', () => setLanguage(select.value));
     updateLangButtons();
   }
 
@@ -488,7 +490,10 @@
     $$('.lang-btn').forEach(btn => {
       btn.classList.toggle('active', btn.dataset.lang === currentLang);
       btn.setAttribute('aria-pressed', btn.dataset.lang === currentLang ? 'true' : 'false');
+      if (btn.dataset.lang === currentLang) setText('lang-current', btn.textContent);
     });
+    const select = document.getElementById('lang-select');
+    if (select) select.value = currentLang;
   }
 
   // -----------------------------------------------------
@@ -581,27 +586,6 @@
   }
 
   // -----------------------------------------------------
-  // Mobile menu
-  // -----------------------------------------------------
-  function initMobileMenu() {
-    const openBtn = document.getElementById('menu-open');
-    const closeBtn = document.getElementById('menu-close');
-    const nav = document.getElementById('header-nav');
-    if (!openBtn || !nav) return;
-    const open = () => {
-      nav.classList.add('is-open');
-      document.body.classList.add('menu-open');
-    };
-    const close = () => {
-      nav.classList.remove('is-open');
-      document.body.classList.remove('menu-open');
-    };
-    openBtn.addEventListener('click', open);
-    if (closeBtn) closeBtn.addEventListener('click', close);
-    $$('a', nav).forEach(a => a.addEventListener('click', close));
-  }
-
-  // -----------------------------------------------------
   // Reveal animation observer
   // -----------------------------------------------------
   function initRevealObserver() {
@@ -644,7 +628,6 @@
     setYear();
     document.documentElement.lang = currentLang;
     initHeaderScroll();
-    initMobileMenu();
     initLangSwitcher();
     initRevealObserver();
     bindScrollSpy();
