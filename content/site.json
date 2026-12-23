@@ -369,17 +369,17 @@
       },
       "image": "/assets/images/altana-wieczor.jpg",
       "image_alt": {
-        "pl": "Oświetlona altana podczas wieczornego spotkania",
-        "de": "Beleuchteter Pavillon bei einer Abendfeier",
-        "en": "The gazebo lit up during an evening gathering",
-        "cs": "Osvětlený altán při večerním setkání"
+        "pl": "Oświetlona altana i taras z girlandami podczas wieczornego spotkania",
+        "de": "Beleuchteter Pavillon und Holzdeck mit Lichterketten bei einer Abendfeier",
+        "en": "The lit gazebo and deck with string lights during an evening gathering",
+        "cs": "Osvětlený altán a terasa se světelnými řetězy při večerním setkání"
       },
-      "image2": "/assets/images/podest-girlandy.jpg",
+      "image2": "/assets/images/altana-grill.jpg",
       "image2_alt": {
-        "pl": "Podest z grillem i girlandami świateł",
-        "de": "Holzdeck mit Grill und Lichterketten",
-        "en": "Deck with a grill and string lights",
-        "cs": "Terasa s grilem a světelnými řetězy"
+        "pl": "Grill na drewnianym podeście",
+        "de": "Grill auf dem Holzdeck",
+        "en": "Grill on the wooden deck",
+        "cs": "Gril na dřevěné terase"
       },
       "image_position": "event",
       "stats": {
@@ -642,12 +642,12 @@
           }
         },
         {
-          "image": "/assets/images/altana-grill.jpg",
+          "image": "/assets/images/podest-girlandy.jpg",
           "title": {
-            "pl": "Grill na drewnianym podeście",
-            "de": "Grill auf dem Holzdeck",
-            "en": "Grill on the wooden deck",
-            "cs": "Gril na dřevěné terase"
+            "pl": "Podest z grillem i girlandami świateł",
+            "de": "Holzdeck mit Grill und Lichterketten",
+            "en": "Deck with a grill and string lights",
+            "cs": "Terasa s grilem a světelnými řetězy"
           }
         },
         {
@@ -916,12 +916,6 @@
       "de": "Alle Rechte vorbehalten",
       "en": "All rights reserved",
       "cs": "Všechna práva vyhrazena"
-    },
-    "nav_events": {
-      "pl": "Imprezy i grupy",
-      "de": "Feiern und Gruppen",
-      "en": "Celebrations and groups",
-      "cs": "Oslavy a skupiny"
     },
     "gallery_prev": {
       "pl": "Poprzednie zdjęcie",
