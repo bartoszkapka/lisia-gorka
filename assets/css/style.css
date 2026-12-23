@@ -60,6 +60,10 @@
   --shadow-soft: 0 12px 40px -12px #16194d26;
   --shadow-strong: 0 20px 60px -20px #16194d40;
 
+  /* Sticky header (56px logo + 2 x 16px padding) and the section bar below it */
+  --header-h: 88px;
+  --submenu-h: 67px;
+
   /* Motion */
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -69,7 +73,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 88px; /* account for sticky nav */
+  scroll-padding-top: calc(var(--header-h) + var(--submenu-h)); /* anchors land below both bars */
 }
 
 body {
@@ -432,7 +436,7 @@ strong { font-weight: 600; color: var(--text); }
    ========================================================= */
 .submenu {
   position: sticky;
-  top: 80px; /* sits below fixed header (which is ~80px tall when scrolled) */
+  top: var(--header-h);
   z-index: 40;
   background: var(--bg);
   border-bottom: 1px solid var(--rule);
@@ -447,6 +451,7 @@ strong { font-weight: 600; color: var(--text); }
   align-items: center;
   gap: 0.5rem;
   padding: 0.85rem 0;
+  position: relative; /* offsetParent for the links */
   overflow-x: auto;
   scrollbar-width: none;
   -ms-overflow-style: none;
@@ -1291,15 +1296,11 @@ strong { font-weight: 600; color: var(--text); }
   padding: 0.85em 1.9em;
 }
 
-/* On mobile, submenu sits below a shorter header */
+/* On mobile the section bar runs edge to edge, so links slide off the screen instead of being clipped */
 @media (max-width: 800px) {
-  .submenu { top: 68px; }
-}
-
-/* Scroll-padding so anchor links (#miejsce etc.) land below sticky header + submenu */
-html {
-  scroll-padding-top: 140px; /* header (~80px) + submenu (~60px) */
-}
-@media (max-width: 800px) {
-  html { scroll-padding-top: 128px; }
+  .submenu-inner {
+    margin: 0 calc(-1 * var(--container-pad));
+    padding-left: var(--container-pad);
+    padding-right: var(--container-pad);
+  }
 }
