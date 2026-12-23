@@ -2,7 +2,7 @@
    Lisia Górka — main.js
    - Loads content from /content/site.json
    - Renders dynamic sections in 4 languages (PL/DE/EN/CS)
-   - Handles header scroll, sticky submenu scroll-spy, mobile nav, language switcher
+   - Handles header scroll, sticky submenu scroll-spy, language switcher
    ========================================================= */
 
 (function () {
@@ -472,6 +472,8 @@
     $$('.lang-btn').forEach(btn => {
       btn.addEventListener('click', () => setLanguage(btn.dataset.lang));
     });
+    const select = document.getElementById('lang-select');
+    if (select) select.addEventListener('change', () => setLanguage(select.value));
     updateLangButtons();
   }
 
@@ -488,7 +490,10 @@
     $$('.lang-btn').forEach(btn => {
       btn.classList.toggle('active', btn.dataset.lang === currentLang);
       btn.setAttribute('aria-pressed', btn.dataset.lang === currentLang ? 'true' : 'false');
+      if (btn.dataset.lang === currentLang) setText('lang-current', btn.textContent);
     });
+    const select = document.getElementById('lang-select');
+    if (select) select.value = currentLang;
   }
 
   // -----------------------------------------------------
@@ -527,53 +532,57 @@
   // -----------------------------------------------------
   // Sticky submenu scroll-spy
   // -----------------------------------------------------
+  let updateScrollSpy = null;
+
   function initScrollSpy() {
     const submenu = document.getElementById('submenu');
-    if (!submenu) return;
-    const links = $$('.submenu a', submenu);
-    if (!links.length) return;
-
+    const bar = document.getElementById('submenu-inner');
+    if (!submenu || !bar) return;
+    const links = $$('a', bar);
     const sections = links
       .map(a => document.getElementById(a.dataset.section))
       .filter(Boolean);
     if (!sections.length) return;
 
+    let activeId = null;
     const setActive = (id) => {
-      links.forEach(a => a.classList.toggle('active', a.dataset.section === id));
+      if (id === activeId) return;
+      activeId = id;
+      links.forEach(a => {
+        const isActive = a.dataset.section === id;
+        a.classList.toggle('active', isActive);
+        // On narrow screens the bar overflows: bring the active link to its middle
+        if (isActive) {
+          bar.scrollTo({
+            left: a.offsetLeft - (bar.clientWidth - a.offsetWidth) / 2,
+            behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'
+          });
+        }
+      });
     };
 
-    const observer = new IntersectionObserver(entries => {
-      const visible = entries.filter(e => e.isIntersecting)
-        .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-      if (visible) setActive(visible.target.id);
-    }, {
-      root: null,
-      rootMargin: '-30% 0px -55% 0px',
-      threshold: [0, 0.25, 0.5, 0.75, 1]
-    });
-
-    sections.forEach(s => observer.observe(s));
+    // Active = the last section that starts above a line one third down the screen
+    updateScrollSpy = () => {
+      const line = window.innerHeight / 3;
+      const passed = sections.filter(s => s.getBoundingClientRect().top <= line);
+      setActive((passed[passed.length - 1] || sections[0]).id);
+    };
+    updateScrollSpy();
   }
 
-  // -----------------------------------------------------
-  // Mobile menu
-  // -----------------------------------------------------
-  function initMobileMenu() {
-    const openBtn = document.getElementById('menu-open');
-    const closeBtn = document.getElementById('menu-close');
-    const nav = document.getElementById('header-nav');
-    if (!openBtn || !nav) return;
-    const open = () => {
-      nav.classList.add('is-open');
-      document.body.classList.add('menu-open');
+  // Bound once; sections (and updateScrollSpy) are rebuilt on every language change
+  function bindScrollSpy() {
+    let queued = false;
+    const onScroll = () => {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(() => {
+        queued = false;
+        if (updateScrollSpy) updateScrollSpy();
+      });
     };
-    const close = () => {
-      nav.classList.remove('is-open');
-      document.body.classList.remove('menu-open');
-    };
-    openBtn.addEventListener('click', open);
-    if (closeBtn) closeBtn.addEventListener('click', close);
-    $$('a', nav).forEach(a => a.addEventListener('click', close));
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
   }
 
   // -----------------------------------------------------
@@ -619,10 +628,9 @@
     setYear();
     document.documentElement.lang = currentLang;
     initHeaderScroll();
-    initMobileMenu();
     initLangSwitcher();
     initRevealObserver();
-    initScrollSpy();
+    bindScrollSpy();
 
     const data = await loadContent();
     if (!data) return;

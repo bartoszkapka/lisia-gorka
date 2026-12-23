@@ -60,6 +60,10 @@
   --shadow-soft: 0 12px 40px -12px #16194d26;
   --shadow-strong: 0 20px 60px -20px #16194d40;
 
+  /* Sticky header (56px logo + 2 x 16px padding) and the section bar below it */
+  --header-h: 88px;
+  --submenu-h: 67px;
+
   /* Motion */
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -69,7 +73,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 88px; /* account for sticky nav */
+  scroll-padding-top: calc(var(--header-h) + var(--submenu-h)); /* anchors land below both bars */
 }
 
 body {
@@ -286,15 +290,6 @@ strong { font-weight: 600; color: var(--text); }
 }
 .header-nav a:not(.btn):hover::after { width: 100%; }
 
-.menu-toggle {
-  display: none;
-  background: transparent;
-  border: 0;
-  padding: 0.5rem;
-  color: inherit;
-}
-.menu-toggle svg { width: 26px; height: 26px; }
-
 /* =========================================================
    HERO
    ========================================================= */
@@ -432,7 +427,7 @@ strong { font-weight: 600; color: var(--text); }
    ========================================================= */
 .submenu {
   position: sticky;
-  top: 80px; /* sits below fixed header (which is ~80px tall when scrolled) */
+  top: var(--header-h);
   z-index: 40;
   background: var(--bg);
   border-bottom: 1px solid var(--rule);
@@ -447,6 +442,7 @@ strong { font-weight: 600; color: var(--text); }
   align-items: center;
   gap: 0.5rem;
   padding: 0.85rem 0;
+  position: relative; /* offsetParent for the links */
   overflow-x: auto;
   scrollbar-width: none;
   -ms-overflow-style: none;
@@ -1103,58 +1099,6 @@ strong { font-weight: 600; color: var(--text); }
 }
 
 /* =========================================================
-   MOBILE NAV
-   ========================================================= */
-@media (max-width: 800px) {
-  .menu-toggle { display: inline-flex; }
-  .header-nav {
-    display: none;
-    position: fixed;
-    inset: 0;
-    background: var(--bg);
-    flex-direction: column;
-    align-items: stretch;
-    justify-content: center;
-    gap: 0.5rem;
-    padding: 4rem 2rem 2rem;
-    z-index: 99;
-  }
-  .header-nav.is-open { display: flex; }
-  .header-nav a {
-    font-size: 1.5rem;
-    font-family: var(--ff-display);
-    font-weight: 400;
-    color: var(--text) !important;
-    padding: 0.5em 0;
-  }
-  .header-nav a.btn {
-    align-self: flex-start;
-    font-family: var(--ff-body);
-    font-size: 0.95rem;
-  }
-  .header-nav .btn-ghost {
-    border-color: var(--text) !important;
-    color: var(--text) !important;
-  }
-
-  .menu-close {
-    position: absolute;
-    top: 1.5rem;
-    right: 1.5rem;
-    background: transparent;
-    border: 0;
-    color: var(--text);
-    padding: 0.5rem;
-  }
-  .menu-close svg { width: 28px; height: 28px; }
-  body.menu-open { overflow: hidden; }
-}
-
-@media (min-width: 801px) {
-  .menu-close { display: none; }
-}
-
-/* =========================================================
    UTILITY
    ========================================================= */
 .sr-only {
@@ -1255,13 +1199,30 @@ strong { font-weight: 600; color: var(--text); }
   color: var(--text);
 }
 
-/* Mobile: lang switcher inside opened menu */
-@media (max-width: 800px) {
-  .lang-switcher {
-    margin-left: 0;
-    margin-top: 1rem;
-    align-self: center;
-  }
+/* Phones: compact picker, a transparent native select over the globe and current code */
+.lang-select {
+  display: none;
+  position: relative;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 44px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+.lang-select svg { width: 20px; height: 20px; flex-shrink: 0; }
+.lang-select select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+  font-size: 16px; /* smaller makes iOS zoom in on focus */
+  cursor: pointer;
+}
+.lang-select:focus-within {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+  border-radius: 6px;
 }
 
 /* Page hero subline */
@@ -1291,15 +1252,38 @@ strong { font-weight: 600; color: var(--text); }
   padding: 0.85em 1.9em;
 }
 
-/* On mobile, submenu sits below a shorter header */
+/* Phones: everything fits in the bar, so there is no menu to open */
 @media (max-width: 800px) {
-  .submenu { top: 68px; }
+  .header-inner { gap: 0.5rem; }
+  .brand { flex-shrink: 0; }
+  .header-nav { gap: clamp(0.5rem, 3.5vw, 1.5rem); }
+  .header-nav a:not(.btn) {
+    padding: 0.75em 0;
+    white-space: nowrap;
+  }
+  .header-nav .btn {
+    padding: 0.8em 1.15em;
+    font-size: 0.85rem;
+    white-space: nowrap;
+  }
+  .lang-switcher { display: none; }
+  .lang-select { display: inline-flex; }
+  .label-long { display: none; }
+}
+@media (min-width: 801px) {
+  .label-short { display: none; }
+}
+@media (max-width: 359px) {
+  .header-nav a:not(.btn) { font-size: 0.85rem; }
+  .header-nav .btn { padding: 0.8em; font-size: 0.8rem; }
+  .lang-select { gap: 0.2rem; }
 }
 
-/* Scroll-padding so anchor links (#miejsce etc.) land below sticky header + submenu */
-html {
-  scroll-padding-top: 140px; /* header (~80px) + submenu (~60px) */
-}
+/* On mobile the section bar runs edge to edge, so links slide off the screen instead of being clipped */
 @media (max-width: 800px) {
-  html { scroll-padding-top: 128px; }
+  .submenu-inner {
+    margin: 0 calc(-1 * var(--container-pad));
+    padding-left: var(--container-pad);
+    padding-right: var(--container-pad);
+  }
 }
