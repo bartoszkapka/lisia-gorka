@@ -121,6 +121,10 @@
               </div>
             </div>
             <div class="field">
+              <label for="hero-image-winter">Zdjęcie zimowe (adres pliku, pokazywane od 15 listopada do 14 marca)</label>
+              <input type="text" id="hero-image-winter" placeholder="/assets/images/hero-winter.jpg">
+            </div>
+            <div class="field">
               <label for="hero-alt">Tekst alternatywny zdjęcia</label>
               <input type="text" id="hero-alt" placeholder="Domki Lisia Górka...">
             </div>
@@ -136,6 +140,11 @@
             <div class="field">
               <label for="hero-subline">Podtytuł</label>
               <textarea id="hero-subline" rows="2"></textarea>
+            </div>
+            <div class="field">
+              <label for="hero-stats">Liczby pod zdjęciem (każda w osobnej linii: liczba | opis | ikona)</label>
+              <textarea id="hero-stats" rows="4"></textarea>
+              <p class="field-help">Ikony: house, door, bed, star, area, bath, air, tv, dishes, coffee, wifi.</p>
             </div>
 
             <div class="grid-2">
@@ -263,6 +272,13 @@
           <select data-field="image_position">
             <option value="right">Tekst + zdjęcie po prawej</option>
             <option value="left">Tekst + zdjęcie po lewej</option>
+            <option value="wide">Tekst + szerokie zdjęcie pod spodem</option>
+            <option value="cards">Panel z kartami ze zdjęciami (np. Domki)</option>
+            <option value="features">Lista z ikonami + wysokie zdjęcie (np. Udogodnienia)</option>
+            <option value="event">Ciemny panel z dwoma zdjęciami (np. Imprezy)</option>
+            <option value="places">Tekst i odległości + zdjęcie (np. Okolica)</option>
+            <option value="gallery">Galeria zdjęć</option>
+            <option value="faq">Pytania i odpowiedzi</option>
             <option value="map">Tekst + mapa Google (na całą szerokość)</option>
             <option value="grid">Tylko tekst (lista wyposażenia jako grid)</option>
           </select>
@@ -286,7 +302,57 @@
           <textarea data-field="content" rows="8"></textarea>
           <p class="field-help">Możesz używać <code>&lt;p&gt;</code>, <code>&lt;strong&gt;</code>, <code>&lt;ul&gt;&lt;li&gt;</code>, <code>&lt;em&gt;</code>.</p>
         </div>
+        <div class="field" data-only="event">
+          <label>Drugie zdjęcie (adres pliku)</label>
+          <input type="text" data-field="image2" placeholder="/assets/images/...">
+        </div>
+        <div class="field" data-only="event">
+          <label>Liczby (każda w osobnej linii: liczba | opis)</label>
+          <textarea data-field="stats" rows="3" placeholder="36 | miejsc do spania"></textarea>
+        </div>
+        <div class="field" data-only="cards">
+          <label>Krótkie fakty (każdy w osobnej linii: opis | ikona)</label>
+          <textarea data-field="facts" rows="8"></textarea>
+          <p class="field-help">Ikony: house, door, bed, star, area, bath, air, tv, dishes, coffee, wifi.</p>
+        </div>
+        <div class="field" data-only="cards features event places gallery faq">
+          <label>Elementy sekcji</label>
+          <div data-items></div>
+          <button type="button" class="btn btn-ghost btn-sm" data-add-item>+ Dodaj element</button>
+        </div>
       </div>
+    </div>
+  </template>
+
+  <!-- SECTION ITEM TEMPLATE -->
+  <template id="item-template">
+    <div class="section-item">
+      <div class="section-card-actions">
+        <button type="button" class="btn-icon" data-item-action="up" title="Przesuń wyżej">↑</button>
+        <button type="button" class="btn-icon" data-item-action="down" title="Przesuń niżej">↓</button>
+        <button type="button" class="btn-icon btn-icon-danger" data-item-action="delete" title="Usuń">×</button>
+      </div>
+      <input type="text" data-item-field="title" placeholder="Tytuł / podpis / pytanie">
+      <textarea data-item-field="text" rows="2" placeholder="Tekst / odległość / odpowiedź"></textarea>
+      <div class="image-actions" data-item-image>
+        <input type="text" data-item-field="image" placeholder="/assets/images/...">
+        <label class="btn btn-ghost btn-sm">Wgraj plik<input type="file" accept="image/*" hidden></label>
+      </div>
+      <select data-item-field="icon" aria-label="Ikona">
+        <option value="">Bez ikony</option>
+        <option value="sauna">Sauna</option>
+        <option value="tub">Jacuzzi</option>
+        <option value="bike">Rower</option>
+        <option value="play">Plac zabaw</option>
+        <option value="grill">Grill</option>
+        <option value="tree">Drzewo</option>
+        <option value="roof">Altana</option>
+        <option value="deck">Podest</option>
+        <option value="projector">Projektor</option>
+        <option value="forest">Las / park</option>
+        <option value="wave">Plaża / morze</option>
+        <option value="lighthouse">Latarnia morska</option>
+      </select>
     </div>
   </template>
 

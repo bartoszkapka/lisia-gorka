@@ -51,10 +51,12 @@
     // hero
     heroImageUrl: $('#hero-image-url'),
     heroImagePreview: $('#hero-image-preview'),
+    heroImageWinter: $('#hero-image-winter'),
     heroAlt:      $('#hero-alt'),
     heroEyebrow:  $('#hero-eyebrow'),
     heroHeadline: $('#hero-headline'),
     heroSubline:  $('#hero-subline'),
+    heroStats:    $('#hero-stats'),
     heroCta1Lbl:  $('#hero-cta1-label'),
     heroCta1Url:  $('#hero-cta1-url'),
     heroCta2Lbl:  $('#hero-cta2-label'),
@@ -64,6 +66,7 @@
     sectionsList:    $('#sections-list'),
     addSectionBtn:   $('#add-section-btn'),
     sectionTemplate: $('#section-template'),
+    itemTemplate:    $('#item-template'),
 
     // contact
     contactAddress:    $('#contact-address'),
@@ -171,6 +174,14 @@
     }
     obj[state.adminLang] = newValueForCurrentLang;
     return obj;
+  }
+
+  // Per-language lists ({pl: [...], ...}) are edited as one line per entry.
+  function getLines(value) {
+    return ((value && (value[state.adminLang] || value.pl)) || []).join('\n');
+  }
+  function setLines(existing, text) {
+    return { ...existing, [state.adminLang]: text.split('\n').map(s => s.trim()).filter(Boolean) };
   }
 
   // Read address_lines (special: {pl: [array], de: [array], ...}) → array for current lang.
@@ -534,10 +545,12 @@
     els.heroImageUrl.value = h.image || '';
     els.heroImagePreview.src = h.image || '';
     els.heroImagePreview.alt = getTr(h.image_alt);
+    els.heroImageWinter.value = h.image_winter || '';
     els.heroAlt.value      = getTr(h.image_alt);
     els.heroEyebrow.value  = getTr(h.eyebrow);
     els.heroHeadline.value = getTr(h.headline);
     els.heroSubline.value  = getTr(h.subline);
+    els.heroStats.value    = getLines(h.stats);
     els.heroCta1Lbl.value  = getTr(h.cta_primary && h.cta_primary.label);
     els.heroCta1Url.value  = (h.cta_primary && h.cta_primary.url) || '';
     els.heroCta2Lbl.value  = getTr(h.cta_secondary && h.cta_secondary.label);
@@ -548,10 +561,12 @@
     // Fields and how to write them back. Translatable fields use setTr; image/url fields are plain strings.
     const map = [
       [els.heroImageUrl, v => { state.data.hero.image = v; els.heroImagePreview.src = v; }],
+      [els.heroImageWinter, v => { state.data.hero.image_winter = v; }],
       [els.heroAlt,      v => { state.data.hero.image_alt = setTr(state.data.hero.image_alt, v); els.heroImagePreview.alt = v; }],
       [els.heroEyebrow,  v => { state.data.hero.eyebrow = setTr(state.data.hero.eyebrow, v); }],
       [els.heroHeadline, v => { state.data.hero.headline = setTr(state.data.hero.headline, v); }],
       [els.heroSubline,  v => { state.data.hero.subline = setTr(state.data.hero.subline, v); }],
+      [els.heroStats,    v => { state.data.hero.stats = setLines(state.data.hero.stats, v); }],
       [els.heroCta1Lbl,  v => { state.data.hero.cta_primary.label = setTr(state.data.hero.cta_primary.label, v); }],
       [els.heroCta1Url,  v => { state.data.hero.cta_primary.url = v; }],
       [els.heroCta2Lbl,  v => { state.data.hero.cta_secondary.label = setTr(state.data.hero.cta_secondary.label, v); }],
@@ -672,7 +687,8 @@
     imagePreview.src            = section.image || '';
     imagePreview.alt            = getTr(section.image_alt);
 
-    updateImageVisibility(imageFieldWrap, fields.image_position.value);
+    updateFieldVisibility(node, imageFieldWrap, fields.image_position.value);
+    bindSectionExtras(node, section);
 
     // toggle (rozwijanie)
     toggleBtn.addEventListener('click', () => {
@@ -699,7 +715,8 @@
     });
     fields.image_position.addEventListener('change', () => {
       section.image_position = fields.image_position.value;
-      updateImageVisibility(imageFieldWrap, section.image_position);
+      updateFieldVisibility(node, imageFieldWrap, section.image_position);
+      renderItems(node, section);
       markDirty();
     });
     fields.image.addEventListener('input', () => {
@@ -751,9 +768,88 @@
     return node;
   }
 
-  function updateImageVisibility(wrap, pos) {
-    const showImage = pos === 'left' || pos === 'right';
-    wrap.style.display = showImage ? '' : 'none';
+  const LAYOUTS_WITH_IMAGE = ['left', 'right', 'wide', 'features', 'event', 'places'];
+
+  function updateFieldVisibility(node, imageWrap, pos) {
+    imageWrap.style.display = LAYOUTS_WITH_IMAGE.includes(pos) ? '' : 'none';
+    $$('[data-only]', node).forEach(el => {
+      el.style.display = el.dataset.only.split(' ').includes(pos) ? '' : 'none';
+    });
+  }
+
+  // Fields used only by some layouts: second photo, figures, facts and items
+  function bindSectionExtras(node, section) {
+    const image2 = node.querySelector('[data-field="image2"]');
+    image2.value = section.image2 || '';
+    image2.addEventListener('input', () => { section.image2 = image2.value; markDirty(); });
+
+    ['stats', 'facts'].forEach(name => {
+      const el = node.querySelector(`[data-field="${name}"]`);
+      el.value = getLines(section[name]);
+      el.addEventListener('input', () => { section[name] = setLines(section[name], el.value); markDirty(); });
+    });
+
+    node.querySelector('[data-add-item]').addEventListener('click', () => {
+      section.items = section.items || [];
+      section.items.push({ title: { [state.adminLang]: '' } });
+      markDirty();
+      renderItems(node, section);
+    });
+    renderItems(node, section);
+  }
+
+  function renderItems(node, section) {
+    const list = node.querySelector('[data-items]');
+    const layout = section.image_position;
+    const show = (el, visible) => { el.style.display = visible ? '' : 'none'; };
+    list.innerHTML = '';
+
+    (section.items || []).forEach((item, i) => {
+      const row = els.itemTemplate.content.firstElementChild.cloneNode(true);
+      const field = (name) => row.querySelector(`[data-item-field="${name}"]`);
+
+      ['title', 'text'].forEach(name => {
+        field(name).value = getTr(item[name]);
+        field(name).addEventListener('input', () => { item[name] = setTr(item[name], field(name).value); markDirty(); });
+      });
+      ['image', 'icon'].forEach(name => {
+        field(name).value = item[name] || '';
+        field(name).addEventListener('input', () => { item[name] = field(name).value; markDirty(); });
+      });
+      show(field('text'), layout !== 'gallery');
+      show(field('icon'), ['features', 'event', 'places'].includes(layout));
+      show(row.querySelector('[data-item-image]'), layout === 'cards' || layout === 'gallery');
+
+      row.querySelector('input[type="file"]').addEventListener('change', async (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        try {
+          item.image = field('image').value = await uploadImage(file);
+          markDirty();
+          toast('Zdjęcie wgrane.', 'success');
+        } catch (err) {
+          if (err && err.status) handleGhError(err, 'uploadu');
+          else toast(`Błąd uploadu: ${err.message}`, 'error');
+        } finally {
+          e.target.value = '';
+        }
+      });
+
+      $$('[data-item-action]', row).forEach(btn => btn.addEventListener('click', () => {
+        const target = { up: i - 1, down: i + 1 }[btn.dataset.itemAction];
+        if (target === undefined) {
+          if (!confirm('Usunąć ten element?')) return;
+          section.items.splice(i, 1);
+        } else {
+          if (target < 0 || target >= section.items.length) return;
+          section.items.splice(target, 0, section.items.splice(i, 1)[0]);
+        }
+        markDirty();
+        renderItems(node, section);
+      }));
+
+      list.appendChild(row);
+    });
   }
 
   function moveSection(idx, delta) {

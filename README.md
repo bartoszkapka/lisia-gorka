@@ -1,6 +1,6 @@
 # Lisia Górka — strona internetowa
 
-Statyczna strona domków letniskowych **Lisia Górka** (Dębina, woj. pomorskie).
+Statyczna strona całorocznych domów **Lisia Górka** (Dębina, woj. pomorskie).
 
 - HTML / CSS / vanilla JS — bez żadnego frameworka, bez build-stepu
 - Treść w `content/site.json` — całość strony zarządzana z poziomu panelu admina
@@ -161,3 +161,26 @@ Tak samo — panel jest responsywny. Token najlepiej trzymaj w menedżerze hase�
 
 **Q: Jak dodać kolejną podstronę (np. Cennik)?**
 Trzeba ręcznie utworzyć nowy plik HTML w repo (skopiuj `kontakt.html` jako szablon). Panel admina nie obsługuje dowolnych podstron — tylko treść w obrębie istniejących.
+
+---
+
+## Układy sekcji
+
+Wygląd sekcji wybiera pole `image_position` w `content/site.json` (w panelu: „Typ sekcji"):
+
+| Wartość | Układ | Dodatkowe pola |
+|---|---|---|
+| `right`, `left` | tekst i zdjęcie obok | – |
+| `wide` | tekst i szerokie zdjęcie pod spodem | – |
+| `cards` | panel z kartami ze zdjęciami | `items`, `facts` |
+| `features` | lista z ikonami i wysokie zdjęcie | `items` (z `icon`) |
+| `event` | ciemny panel z dwoma zdjęciami | `items`, `stats`, `image2`, `cta` |
+| `places` | tekst, odległości i zdjęcie | `items` |
+| `gallery` | galeria z powiększaniem | `items` (z `image`) |
+| `faq` | pytania i odpowiedzi | `items` |
+| `map`, `grid` | mapa Google / sam tekst | – |
+
+`stats` i `facts` to listy osobne dla każdego języka. Wpis w `stats` ma postać `36 | miejsc do spania | bed`,
+a w `facts` `Wi-Fi | wifi`; ostatnia część to nazwa ikony z `ICONS` w `main.js` (opcjonalna).
+
+Zdjęcie hero zależy od daty: `hero.image` od 15 marca do 14 listopada, `hero.image_winter` w pozostałym okresie.
