@@ -52,6 +52,12 @@
     const el = document.getElementById(id);
     if (el && value !== undefined && value !== null) el.setAttribute(attr, value);
   };
+  // Per-language list: {pl: [...], de: [...]}. Falls back to Polish.
+  const tList = (value) => {
+    if (Array.isArray(value)) return value;
+    if (!value) return [];
+    return value[currentLang] || value.pl || [];
+  };
   const numLabel = (n) => String(n + 1).padStart(2, '0');
 
   // -----------------------------------------------------
@@ -83,6 +89,9 @@
       const h1 = document.getElementById('hero-headline');
       if (h1) h1.textContent = headline;
     }
+
+    const stats = document.getElementById('hero-stats');
+    if (stats && hero.stats) stats.innerHTML = statsHtml(hero.stats);
 
     if (hero.cta_primary) {
       const label = t(hero.cta_primary.label);
@@ -122,67 +131,19 @@
       sectionEl.id = sec.id;
       sectionEl.className = 'section';
 
-      const isImageLeft = sec.image_position === 'left';
-      const isMap = sec.image_position === 'map';
-      const isGrid = sec.image_position === 'grid';
-
-      if (isImageLeft) sectionEl.classList.add('image-left');
-      if (isMap) sectionEl.classList.add('section-map');
-      if (isGrid) sectionEl.classList.add('section-grid-features');
+      const layout = LAYOUTS[sec.image_position] ? sec.image_position : 'right';
+      sectionEl.classList.add(`section-${layout}`);
+      if (layout === 'left') sectionEl.classList.add('image-left');
+      if (layout === 'grid') sectionEl.classList.add('section-grid-features');
 
       const title = t(sec.title);
-      const eyebrow = t(sec.eyebrow) || `${numLabel(i)} — ${title}`;
-      const content = t(sec.content);
-      const imgAlt = t(sec.image_alt) || title;
-
-      let inner = '';
-      if (isMap) {
-        inner = `
-          <div class="container">
-            <div class="section-grid">
-              <div class="section-content reveal">
-                <div class="eyebrow">${escapeHtml(eyebrow)}</div>
-                <h2>${escapeHtml(title)}</h2>
-                ${content}
-              </div>
-              <div class="map-frame reveal" style="transition-delay: 0.1s">
-                <iframe
-                  src="${escapeAttr(getMapEmbed())}"
-                  loading="lazy"
-                  referrerpolicy="no-referrer-when-downgrade"
-                  title="${escapeAttr(title)}">
-                </iframe>
-              </div>
-            </div>
-          </div>`;
-      } else if (isGrid) {
-        inner = `
-          <div class="container">
-            <div class="section-grid">
-              <div class="section-content reveal">
-                <div class="eyebrow">${escapeHtml(eyebrow)}</div>
-                <h2>${escapeHtml(title)}</h2>
-                ${content}
-              </div>
-            </div>
-          </div>`;
-      } else {
-        inner = `
-          <div class="container">
-            <div class="section-grid">
-              <div class="section-content reveal">
-                <div class="eyebrow">${escapeHtml(eyebrow)}</div>
-                <h2>${escapeHtml(title)}</h2>
-                ${content}
-              </div>
-              <div class="section-image reveal" style="transition-delay: 0.15s">
-                ${sec.image
-                  ? `<img src="${escapeAttr(sec.image)}" alt="${escapeAttr(imgAlt)}" loading="lazy">`
-                  : '<div style="background: var(--bg-deep); width:100%; height:100%;"></div>'}
-              </div>
-            </div>
-          </div>`;
-      }
+      const eyebrow = t(sec.eyebrow) || numLabel(i);
+      const inner = `<div class="container">${LAYOUTS[layout](sec, {
+        head: `<div class="eyebrow">${escapeHtml(eyebrow)}</div><h2>${escapeHtml(title)}</h2>`,
+        content: t(sec.content),
+        items: sec.items || [],
+        title
+      })}</div>`;
 
       sectionEl.innerHTML = inner;
       container.appendChild(sectionEl);
@@ -198,6 +159,194 @@
 
     initRevealObserver();
     initScrollSpy();
+    initGallery(container);
+  }
+
+  // -----------------------------------------------------
+  // Section layouts (key = image_position in site.json)
+  // -----------------------------------------------------
+  const ICONS = {
+    sauna: '<path d="M12 3c1 3 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 .3 1.5 1 2 1.5 2C10.5 8 10.5 5.5 12 3z"/><path d="M5 21h14"/>',
+    tub: '<path d="M3 12h18v3a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5z"/><path d="M8 9c-1.5-2 1.5-3 0-5M12 9c-1.5-2 1.5-3 0-5M16 9c-1.5-2 1.5-3 0-5"/>',
+    bike: '<circle cx="5.5" cy="16.5" r="3.5"/><circle cx="18.5" cy="16.5" r="3.5"/><path d="M5.5 16.5 9 9h6l3.5 7.5M9 9l3.5 7.5L15 9M7.5 6.5H10M15 9l-1-3h2.5"/>',
+    play: '<path d="M4 21V5h6v16M4 9h6M4 13h6M4 17h6M10 7c5 0 4 12 10 12"/>',
+    grill: '<path d="M4 10h16a8 8 0 0 1-16 0zM9 17l-2 4M15 17l2 4M9 7c-1-1.5 1-2 0-4M14 7c-1-1.5 1-2 0-4"/>',
+    tree: '<path d="M12 21v-9M12 16l3-2"/><path d="M12 3a5 5 0 0 0-5 5 4 4 0 0 0 1 8h8a4 4 0 0 0 1-8 5 5 0 0 0-5-5z"/>',
+    roof: '<path d="M2 11 12 4l10 7zM5 11v10M19 11v10M8 16h8M12 16v5"/>',
+    deck: '<path d="M3 15h18M3 19h18M5 15V8M12 15V8M19 15V8M5 11h14"/>',
+    projector: '<rect x="2" y="8" width="20" height="10" rx="2"/><circle cx="15.5" cy="13" r="2.5"/><path d="M6 12h3M6 18v2M18 18v2"/>'
+  };
+
+  const icon = (name) => ICONS[name]
+    ? `<span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${ICONS[name]}</svg></span>`
+    : '';
+
+  const img = (src, alt) => src
+    ? `<img src="${escapeAttr(src)}" alt="${escapeAttr(alt)}" loading="lazy">`
+    : '';
+
+  // Each entry is "36 | sleeping places"
+  function statsHtml(stats) {
+    return tList(stats).map(line => {
+      const [value, ...label] = line.split('|');
+      return `<li><strong>${escapeHtml(value.trim())}</strong><span>${escapeHtml(label.join('|').trim())}</span></li>`;
+    }).join('');
+  }
+
+  const iconList = (items) => `<ul class="icon-list">${items.map(item => `
+    <li>${icon(item.icon)}<div><h3>${escapeHtml(t(item.title))}</h3><p>${escapeHtml(t(item.text))}</p></div></li>`).join('')}</ul>`;
+
+  function textAndImage(sec, { head, content, title }) {
+    return `
+      <div class="section-grid">
+        <div class="section-content reveal">${head}${content}</div>
+        <div class="section-image reveal">${img(sec.image, t(sec.image_alt) || title)}</div>
+      </div>`;
+  }
+
+  const LAYOUTS = {
+    right: textAndImage,
+    left: textAndImage,
+
+    grid: (sec, { head, content }) => `
+      <div class="section-grid">
+        <div class="section-content reveal">${head}${content}</div>
+      </div>`,
+
+    map: (sec, { head, content, title }) => `
+      <div class="section-grid">
+        <div class="section-content reveal">${head}${content}</div>
+        <div class="map-frame reveal">
+          <iframe src="${escapeAttr(getMapEmbed())}" loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade" title="${escapeAttr(title)}"></iframe>
+        </div>
+      </div>`,
+
+    // Heading beside text, wide photo below
+    wide: (sec, { head, content, title }) => `
+      <div class="split-head reveal"><div>${head}</div><div class="rich">${content}</div></div>
+      <div class="wide-image reveal">${img(sec.image, t(sec.image_alt) || title)}</div>`,
+
+    // Tinted panel with photo cards and a row of short facts
+    cards: (sec, { head, content, items }) => `
+      <div class="panel panel-tint">
+        <div class="split-head"><div>${head}</div><div class="rich">${content}</div></div>
+        <div class="photo-cards">${items.map(item => `
+          <article>
+            <div class="photo">${img(item.image, t(item.title))}</div>
+            <h3>${escapeHtml(t(item.title))}</h3>
+            <p>${escapeHtml(t(item.text))}</p>
+          </article>`).join('')}
+        </div>
+        <ul class="facts">${tList(sec.facts).map(f => `<li>${escapeHtml(f)}</li>`).join('')}</ul>
+      </div>`,
+
+    // Icon list beside a tall photo
+    features: (sec, { head, content, items, title }) => `
+      <div class="features">
+        <div class="reveal">${head}<div class="rich">${content}</div>${iconList(items)}</div>
+        <div class="tall-image reveal">${img(sec.image, t(sec.image_alt) || title)}</div>
+      </div>`,
+
+    // Dark panel for groups and celebrations
+    event: (sec, { head, content, items, title }) => `
+      <div class="panel panel-night">
+        <div class="split-head">
+          <div>${head}<ul class="stats">${statsHtml(sec.stats)}</ul></div>
+          <div class="rich">${content}${sec.cta ? `
+            <div class="event-cta">
+              <a class="btn btn-primary" href="${escapeAttr(sec.cta.url)}">${escapeHtml(t(sec.cta.label))} <span class="arrow" aria-hidden="true">→</span></a>
+              ${phoneLink('btn btn-ghost-light')}
+            </div>` : ''}
+          </div>
+        </div>
+        <div class="event-photos">
+          ${img(sec.image, t(sec.image_alt) || title)}
+          ${img(sec.image2, t(sec.image2_alt) || title)}
+        </div>
+        ${iconList(items)}
+      </div>`,
+
+    // Text and distances beside a photo
+    places: (sec, { head, content, items, title }) => `
+      <div class="features features-flip">
+        <div class="reveal">${head}<div class="rich">${content}</div>
+          <dl class="distances">${items.map(item => `
+            <div><dt>${escapeHtml(t(item.title))}</dt><dd>${escapeHtml(t(item.text))}</dd></div>`).join('')}
+          </dl>
+        </div>
+        <div class="tall-image reveal">${img(sec.image, t(sec.image_alt) || title)}</div>
+      </div>`,
+
+    gallery: (sec, { head, content, items }) => `
+      <div class="section-head reveal">${head}<div class="rich">${content}</div></div>
+      <div class="gallery">${items.map((item, i) => `
+        <button type="button" data-photo="${i}">${img(item.image, t(item.title))}</button>`).join('')}
+      </div>`,
+
+    faq: (sec, { head, content, items }) => `
+      <div class="faq">
+        <div class="section-head">${head}<div class="rich">${content}</div></div>
+        <div>${items.map(item => `
+          <details><summary>${escapeHtml(t(item.title))}</summary><p>${escapeHtml(t(item.text))}</p></details>`).join('')}
+        </div>
+      </div>`
+  };
+
+  function phoneLink(className) {
+    const c = __cachedContact;
+    if (!c || !c.phone) return '';
+    return `<a class="${className}" href="tel:${escapeAttr(c.phone.replace(/\s+/g, ''))}">${escapeHtml(c.phone_label || c.phone)}</a>`;
+  }
+
+  // -----------------------------------------------------
+  // Gallery lightbox
+  // -----------------------------------------------------
+  function initGallery(root) {
+    const dialog = document.getElementById('lightbox');
+    const photos = $$('[data-photo]', root);
+    if (!dialog || !photos.length) return;
+
+    const big = $('img', dialog);
+    const caption = $('p', dialog);
+    let index = 0;
+    const show = (i) => {
+      index = (i + photos.length) % photos.length;
+      const source = $('img', photos[index]);
+      big.src = source.src;
+      big.alt = source.alt;
+      caption.textContent = source.alt;
+    };
+
+    photos.forEach((btn, i) => btn.addEventListener('click', () => { show(i); dialog.showModal(); }));
+    // Assigned (not added) because sections re-render on language change
+    $('[data-prev]', dialog).onclick = () => show(index - 1);
+    $('[data-next]', dialog).onclick = () => show(index + 1);
+    dialog.onclick = (e) => { if (e.target === dialog) dialog.close(); };
+    dialog.onkeydown = (e) => {
+      if (e.key === 'ArrowLeft') show(index - 1);
+      if (e.key === 'ArrowRight') show(index + 1);
+    };
+  }
+
+  // -----------------------------------------------------
+  // Closing banner
+  // -----------------------------------------------------
+  function renderClosing(closing) {
+    const el = document.getElementById('closing');
+    if (!el || !closing) return;
+    setAttr('closing-image', 'src', closing.image);
+    setText('closing-title', t(closing.title));
+    setText('closing-text', t(closing.text));
+    const phone = document.getElementById('closing-phone');
+    if (phone) phone.innerHTML = phoneLink('btn btn-ghost-light');
+    el.hidden = false;
+  }
+
+  // Sections render after load, so the browser cannot jump to /#imprezy by itself
+  function scrollToHash() {
+    const target = location.hash && document.getElementById(location.hash.slice(1));
+    if (target) target.scrollIntoView({ behavior: 'instant' });
   }
 
   // -----------------------------------------------------
@@ -316,6 +465,7 @@
     __cachedContact = data.contact;
     if (data.hero) renderHero(data.hero);
     if (data.sections) renderSections(data.sections);
+    if (data.closing) renderClosing(data.closing);
     if (data.contact) renderContact(data.contact);
     if (data.ui) renderUi(data.ui);
   }
@@ -445,6 +595,7 @@
     if (!data) return;
     cachedData = data;
     applyAll(data);
+    scrollToHash();
   }
 
   if (document.readyState === 'loading') {

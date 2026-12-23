@@ -161,3 +161,23 @@ Tak samo — panel jest responsywny. Token najlepiej trzymaj w menedżerze hase�
 
 **Q: Jak dodać kolejną podstronę (np. Cennik)?**
 Trzeba ręcznie utworzyć nowy plik HTML w repo (skopiuj `kontakt.html` jako szablon). Panel admina nie obsługuje dowolnych podstron — tylko treść w obrębie istniejących.
+
+---
+
+## Układy sekcji
+
+Wygląd sekcji wybiera pole `image_position` w `content/site.json` (w panelu: „Typ sekcji"):
+
+| Wartość | Układ | Dodatkowe pola |
+|---|---|---|
+| `right`, `left` | tekst i zdjęcie obok | – |
+| `wide` | tekst i szerokie zdjęcie pod spodem | – |
+| `cards` | panel z kartami ze zdjęciami | `items`, `facts` |
+| `features` | lista z ikonami i wysokie zdjęcie | `items` (z `icon`) |
+| `event` | ciemny panel z dwoma zdjęciami | `items`, `stats`, `image2`, `cta` |
+| `places` | tekst, odległości i zdjęcie | `items` |
+| `gallery` | galeria z powiększaniem | `items` (z `image`) |
+| `faq` | pytania i odpowiedzi | `items` |
+| `map`, `grid` | mapa Google / sam tekst | – |
+
+`stats` i `facts` to listy osobne dla każdego języka; wpis w `stats` ma postać `36 | miejsc do spania`.

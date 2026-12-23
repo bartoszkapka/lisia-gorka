@@ -548,3 +548,15 @@
   color: var(--bg);
   border-color: var(--text);
 }
+
+/* Elementy sekcji (karty, galeria, pytania) */
+.section-item {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.75rem 0 1rem;
+  border-top: 1px solid var(--rule);
+}
+.section-item .section-card-actions { justify-self: end; }
+
+/* Atrybut hidden musi wygrać z display ustawionym w klasach */
+[hidden] { display: none !important; }
